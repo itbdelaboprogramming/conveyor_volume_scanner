@@ -1,0 +1,22 @@
+[project]
+name = "conveyor-volume-scanner"
+version = "0.1.0"
+description = "Live volume measurement of material on a moving conveyor with an OAK-D Pro"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "depthai==3.10.0",
+    "numpy",
+    "opencv-python-headless<5",  # the non-headless build conflicts with PySide6 on Linux
+    "pyqtgraph",
+    "PyOpenGL",
+    "pyserial",
+    "PySide6==6.8.0.2",   # newer releases have no ARM wheel for Raspberry Pi OS Bookworm
+]
+
+[tool.uv]
+package = false
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
